@@ -11,22 +11,34 @@
     --bg1:#0b1424; --bg2:#10203a; --card:rgba(255,255,255,.05); --line:rgba(212,175,55,.22);
     --text:#eef1f7; --muted:#8e9bb5; --gold:#d4af37; --emerald:#10b981; --red:#f87171;
   }
+  /* লাইট থিম */
+  body.theme-light {
+    --bg1:#f2f5f9; --bg2:#ffffff; --card:rgba(0,0,0,.03); --line:rgba(184,134,11,.3);
+    --text:#1a202c; --muted:#4a5568; --gold:#b8860b; --emerald:#059669;
+  }
+  /* সবুজ থিম */
+  body.theme-emerald {
+    --bg1:#061f17; --bg2:#0a2e22; --card:rgba(16,185,129,.08); --line:rgba(16,185,129,.3);
+    --text:#ecfdf5; --muted:#6ee7b7; --gold:#34d399; --emerald:#10b981;
+  }
+
   * { box-sizing:border-box; }
   body {
     margin:0; min-height:100vh; color:var(--text);
     font-family: system-ui, "Noto Sans Bengali", "Hind Siliguri", sans-serif;
-    background: radial-gradient(1200px 600px at 50% -200px, #1b3a66 0%, transparent 60%),
+    background: radial-gradient(1200px 600px at 50% -200px, rgba(27,58,102,.5) 0%, transparent 60%),
                 linear-gradient(180deg, var(--bg2), var(--bg1));
     padding: env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);
+    transition: background 0.3s, color 0.3s;
   }
   header {
     position:sticky; top:0; z-index:5; padding:14px 16px 10px; text-align:center;
-    background:rgba(11,20,36,.85); backdrop-filter:blur(10px); border-bottom:1px solid var(--line);
+    background:var(--bg1); border-bottom:1px solid var(--line);
   }
   header .title { font-size:17px; font-weight:700; letter-spacing:.3px; color:var(--gold); }
   header .mosque { font-size:12px; color:var(--muted); margin-top:2px; }
   nav { display:flex; overflow-x:auto; gap:6px; padding:8px; position:sticky; top:72px; z-index:4;
-        background:rgba(11,20,36,.85); scrollbar-width:none; }
+        background:var(--bg1); scrollbar-width:none; border-bottom:1px solid var(--line); }
   nav::-webkit-scrollbar { display:none; }
   nav button {
     flex:0 0 auto; padding:8px 14px; border-radius:999px; border:1px solid var(--line);
@@ -36,9 +48,26 @@
   main { padding:12px; max-width:560px; margin:0 auto; }
   .card {
     background:var(--card); border:1px solid var(--line); border-radius:18px;
-    padding:14px; margin-bottom:12px; box-shadow:0 8px 24px rgba(0,0,0,.25);
+    padding:14px; margin-bottom:12px; box-shadow:0 8px 24px rgba(0,0,0,.1);
   }
   h2 { font-size:15px; margin:2px 0 10px; color:var(--gold); font-weight:600; }
+
+  /* ভার্সিটি কার্ড */
+  .varsity-card {
+    background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+    color: #fff; border-radius: 18px; padding: 16px; margin-bottom: 12px;
+    box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+    position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,0.2);
+  }
+  .varsity-card::before {
+    content: '🎓'; position: absolute; right: -10px; top: -10px; font-size: 80px; opacity: 0.1;
+  }
+  .varsity-card h3 { margin: 0 0 8px; font-size: 16px; font-weight: 700; letter-spacing: 0.5px; }
+  .varsity-card .exam-title { font-size: 13px; color: #bfdbfe; margin-bottom: 12px; }
+  .countdown { display: flex; gap: 10px; justify-content: space-between; text-align: center; }
+  .countdown .box { background: rgba(0,0,0,0.2); border-radius: 10px; padding: 8px; flex: 1; }
+  .countdown .num { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .countdown .lbl { font-size: 10px; color: #bfdbfe; margin-top: 2px; }
 
   /* ঘড়ি */
   .clock { text-align:center; padding:10px 0 4px; }
@@ -60,7 +89,7 @@
   .prayers { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
   .pbox {
     border-radius:14px; padding:10px; text-align:center; border:1px solid var(--line);
-    background:rgba(255,255,255,.03); position:relative;
+    background:var(--card); position:relative;
   }
   .pbox .pn { font-size:13px; color:var(--muted); }
   .pbox .pt { font-size:17px; font-weight:600; margin-top:2px; font-variant-numeric:tabular-nums; }
@@ -68,30 +97,30 @@
   .pbox.now { border-color:var(--emerald); background:rgba(16,185,129,.12); }
   .pbox.now::after { content:"এখন"; position:absolute; top:6px; right:8px; font-size:10px; color:var(--emerald); }
 
-  .row { display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid rgba(255,255,255,.06); }
+  .row { display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid var(--line); }
   .row:last-child { border-bottom:0; }
   .row .txt { flex:1; word-break:break-word; }
   .row .sub { font-size:12px; color:var(--muted); margin-top:2px; }
   .check {
     width:26px; height:26px; border-radius:8px; border:2px solid var(--gold); background:none;
-    color:#fff; cursor:pointer; flex-shrink:0; font-size:14px;
+    color:var(--text); cursor:pointer; flex-shrink:0; font-size:14px;
   }
-  .check.on { background:var(--emerald); border-color:var(--emerald); }
+  .check.on { background:var(--emerald); border-color:var(--emerald); color:#fff; }
   .del { background:none; border:0; color:var(--muted); font-size:20px; cursor:pointer; padding:0 4px; }
   .del:hover { color:var(--red); }
   form { display:flex; flex-wrap:wrap; gap:8px; }
   input, select {
     flex:1; min-width:120px; padding:10px; border-radius:10px; font-size:15px;
-    border:1px solid var(--line); background:rgba(0,0,0,.25); color:var(--text);
+    border:1px solid var(--line); background:var(--card); color:var(--text);
   }
-  input[type=time] { min-width:110px; }
+  input[type=time], input[type=date] { min-width:110px; }
   button.add {
     padding:10px 18px; border:0; border-radius:10px; cursor:pointer;
     background:linear-gradient(135deg,var(--gold),#b8860b); color:#111; font-weight:700; font-size:14px;
   }
   button.ghost {
     padding:9px 14px; border-radius:10px; cursor:pointer; background:transparent;
-    color:var(--gold); border:1px solid var(--line); font-size:13px;
+    color:var(--gold); border:1px solid var(--line); font-size:13px; width:100%;
   }
   .days { display:flex; gap:6px; flex-wrap:wrap; width:100%; }
   .days label { font-size:12px; color:var(--muted); display:flex; align-items:center; gap:3px; }
@@ -99,134 +128,227 @@
   .empty { color:var(--muted); font-size:14px; padding:8px 0; }
   .hidden { display:none !important; }
   .hint { font-size:12px; color:var(--muted); margin-top:10px; line-height:1.5; }
-  .pedit { display:flex; align-items:center; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(255,255,255,.06); }
+  .pedit { display:flex; align-items:center; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--line); }
   .pedit:last-child { border-bottom:0; }
   .pedit input { flex:0 0 130px; min-width:0; }
+  
+  .setting-row { display:flex; align-items:center; justify-content:space-between; padding:12px 0; border-bottom:1px solid var(--line); }
+  .setting-row:last-child { border-bottom:0; }
+  .setting-row span { font-size:14px; }
+  .setting-row select { flex:0 0 140px; padding:8px; }
 </style>
 </head>
 <body>
 <header>
-  <div class="title">আমার প্ল্যানার</div>
-  <div class="mosque">বাইতুল আতিক জামে মসজিদ, দত্তপাড়া, সাভার</div>
+  <div class="title" id="appTitle">আমার প্ল্যানার</div>
+  <div class="mosque" id="appMosque">বাইতুল আতিক জামে মসজিদ, দত্তপাড়া, সাভার</div>
 </header>
 <nav>
-  <button class="active" data-tab="today">আজ</button>
-  <button data-tab="prayer">নামাজের সময়</button>
-  <button data-tab="routine">রুটিন</button>
-  <button data-tab="tasks">কাজ</button>
-  <button data-tab="habits">অভ্যাস</button>
-  <button data-tab="reminders">রিমাইন্ডার</button>
+  <button class="active" data-tab="today" data-i18n="tabToday">আজ</button>
+  <button data-tab="prayer" data-i18n="tabPrayer">নামাজের সময়</button>
+  <button data-tab="routine" data-i18n="tabRoutine">রুটিন</button>
+  <button data-tab="tasks" data-i18n="tabTasks">কাজ</button>
+  <button data-tab="habits" data-i18n="tabHabits">অভ্যাস</button>
+  <button data-tab="reminders" data-i18n="tabReminders">রিমাইন্ডার</button>
+  <button data-tab="settings" data-i18n="tabSettings">সেটিংস</button>
 </nav>
 
 <main>
   <!-- আজ -->
   <section id="tab-today">
+    
+    <!-- ভার্সিটি কাউন্টডাউন -->
+    <div class="varsity-card">
+      <h3 data-i18n="uniTitle">🎓 আমার ভার্সিটি</h3>
+      <div class="exam-title" id="examTitle">মিড টার্ম পরীক্ষা শুরু: ১৭ ডিসেম্বর</div>
+      <div class="countdown">
+        <div class="box"><div class="num" id="cdDays">০</div><div class="lbl" data-i18n="days">দিন</div></div>
+        <div class="box"><div class="num" id="cdHours">০</div><div class="lbl" data-i18n="hours">ঘণ্টা</div></div>
+        <div class="box"><div class="num" id="cdMins">০</div><div class="lbl" data-i18n="mins">মিনিট</div></div>
+        <div class="box"><div class="num" id="cdSecs">০</div><div class="lbl" data-i18n="secs">সেকেন্ড</div></div>
+      </div>
+    </div>
+
     <div class="card clock"><div class="time" id="clock"></div><div class="date" id="dateLine"></div></div>
     <div class="next">
-      <div class="label">পরবর্তী ওয়াক্ত</div>
+      <div class="label" data-i18n="nextPrayer">পরবর্তী ওয়াক্ত</div>
       <div class="name" id="nextName">—</div>
       <div class="cd" id="nextCd"></div>
     </div>
-    <div class="card"><h2>আজকের নামাজের সময়</h2><div class="prayers" id="prayerGrid"></div></div>
-    <div class="card"><h2>আজকের রুটিন</h2><div id="todayRoutine"></div></div>
-    <div class="card"><h2>আজকের কাজ</h2><div id="todayTasks"></div></div>
-    <div class="card"><h2>আজকের অভ্যাস</h2><div id="todayHabits"></div></div>
+    <div class="card"><h2 data-i18n="todayPrayers">আজকের নামাজের সময়</h2><div class="prayers" id="prayerGrid"></div></div>
+    <div class="card"><h2 data-i18n="todayRoutine">আজকের রুটিন</h2><div id="todayRoutine"></div></div>
+    <div class="card"><h2 data-i18n="todayTasks">আজকের কাজ</h2><div id="todayTasks"></div></div>
+    <div class="card"><h2 data-i18n="todayHabits">আজকের অভ্যাস</h2><div id="todayHabits"></div></div>
   </section>
 
   <!-- নামাজের সময় -->
   <section id="tab-prayer" class="hidden">
     <div class="card">
-      <h2>নামাজ ও সেহরি-ইফতারের সময়</h2>
+      <h2 data-i18n="prayerTimesTitle">নামাজ ও সেহরি-ইফতারের সময়</h2>
       <div id="prayerEdit"></div>
-      <div style="margin-top:10px"><button class="ghost" id="resetPrayers">মসজিদের বোর্ডের সময়ে ফিরুন</button></div>
-      <p class="hint">সময় দিন অনুযায়ী বদলায়। মাস শেষে মসজিদের বোর্ড দেখে এখানে আপডেট করে নিবেন। ওয়াক্ত হলে অ্যাপ নোটিফিকেশন দেবে।</p>
+      <div style="margin-top:10px"><button class="ghost" id="resetPrayers" data-i18n="resetPrayers">মসজিদের বোর্ডের সময়ে ফিরুন</button></div>
+      <p class="hint" data-i18n="prayerHint">সময় দিন অনুযায়ী বদলায়। মাস শেষে মসজিদের বোর্ড দেখে এখানে আপডেট করে নিবেন।</p>
     </div>
   </section>
 
   <!-- রুটিন -->
   <section id="tab-routine" class="hidden">
     <div class="card">
-      <h2>রুটিন যোগ করুন</h2>
+      <h2 data-i18n="addRoutine">রুটিন যোগ করুন</h2>
       <form id="routineForm">
         <input type="time" id="rTime" required>
-        <input type="text" id="rLabel" placeholder="যেমন: ক্লাস, পড়া, ঘুম" required>
+        <input type="text" id="rLabel" placeholder="যেমন: ক্লাস, পড়া" required data-i18n-ph="routinePh">
         <div class="days" id="rDays">
-          <label><input type="checkbox" value="0" checked>রবি</label>
-          <label><input type="checkbox" value="1" checked>সোম</label>
-          <label><input type="checkbox" value="2" checked>মঙ্গল</label>
-          <label><input type="checkbox" value="3" checked>বুধ</label>
-          <label><input type="checkbox" value="4" checked>বৃহ</label>
-          <label><input type="checkbox" value="5" checked>শুক্র</label>
-          <label><input type="checkbox" value="6" checked>শনি</label>
+          <label><input type="checkbox" value="0" checked><span data-i18n="sun">রবি</span></label>
+          <label><input type="checkbox" value="1" checked><span data-i18n="mon">সোম</span></label>
+          <label><input type="checkbox" value="2" checked><span data-i18n="tue">মঙ্গল</span></label>
+          <label><input type="checkbox" value="3" checked><span data-i18n="wed">বুধ</span></label>
+          <label><input type="checkbox" value="4" checked><span data-i18n="thu">বৃহ</span></label>
+          <label><input type="checkbox" value="5" checked><span data-i18n="fri">শুক্র</span></label>
+          <label><input type="checkbox" value="6" checked><span data-i18n="sat">শনি</span></label>
         </div>
-        <button class="add" type="submit">যোগ করুন</button>
+        <button class="add" type="submit" data-i18n="btnAdd">যোগ করুন</button>
       </form>
     </div>
-    <div class="card"><h2>সব রুটিন</h2><div id="routineList"></div></div>
+    <div class="card"><h2 data-i18n="allRoutine">সব রুটিন</h2><div id="routineList"></div></div>
   </section>
 
   <!-- কাজ -->
   <section id="tab-tasks" class="hidden">
     <div class="card">
-      <h2>নতুন কাজ</h2>
+      <h2 data-i18n="newTask">নতুন কাজ</h2>
       <form id="taskForm">
-        <input type="text" id="tText" placeholder="কাজের নাম" required>
+        <input type="text" id="tText" placeholder="কাজের নাম" required data-i18n-ph="taskPh">
         <input type="date" id="tDate">
-        <button class="add" type="submit">যোগ করুন</button>
+        <button class="add" type="submit" data-i18n="btnAdd">যোগ করুন</button>
       </form>
     </div>
-    <div class="card"><h2>সব কাজ</h2><div id="taskList"></div></div>
+    <div class="card"><h2 data-i18n="allTasks">সব কাজ</h2><div id="taskList"></div></div>
   </section>
 
   <!-- অভ্যাস -->
   <section id="tab-habits" class="hidden">
     <div class="card">
-      <h2>নতুন অভ্যাস</h2>
+      <h2 data-i18n="newHabit">নতুন অভ্যাস</h2>
       <form id="habitForm">
-        <input type="text" id="hName" placeholder="যেমন: ৩০ মিনিট পড়া, পানি খাওয়া" required>
-        <button class="add" type="submit">যোগ করুন</button>
+        <input type="text" id="hName" placeholder="যেমন: ৩০ মিনিট পড়া" required data-i18n-ph="habitPh">
+        <button class="add" type="submit" data-i18n="btnAdd">যোগ করুন</button>
       </form>
     </div>
-    <div class="card"><h2>সব অভ্যাস</h2><div id="habitList"></div></div>
+    <div class="card"><h2 data-i18n="allHabits">সব অভ্যাস</h2><div id="habitList"></div></div>
   </section>
 
   <!-- রিমাইন্ডার -->
   <section id="tab-reminders" class="hidden">
     <div class="card">
-      <h2>নতুন রিমাইন্ডার</h2>
+      <h2 data-i18n="newReminder">নতুন রিমাইন্ডার</h2>
       <form id="reminderForm">
         <input type="time" id="mTime" required>
-        <input type="text" id="mText" placeholder="কী মনে করাবো?" required>
-        <button class="add" type="submit">সেট করুন</button>
+        <input type="text" id="mText" placeholder="কী মনে করাবো?" required data-i18n-ph="reminderPh">
+        <button class="add" type="submit" data-i18n="btnSet">সেট করুন</button>
       </form>
-      <div style="margin-top:10px"><button class="ghost" id="permBtn">নোটিফিকেশন চালু করুন</button></div>
-      <p class="hint">নোটিফিকেশন পেতে অ্যাপটি অন্তত একবার খোলা থাকতে হবে। Realme ফোনে Chrome-এর ব্যাটারি সেটিংসে "Unrestricted" করে দিন।</p>
+      <div style="margin-top:10px"><button class="ghost" id="permBtn" data-i18n="btnNotif">নোটিফিকেশন চালু করুন</button></div>
     </div>
-    <div class="card"><h2>সব রিমাইন্ডার</h2><div id="reminderList"></div></div>
+    <div class="card"><h2 data-i18n="allReminders">সব রিমাইন্ডার</h2><div id="reminderList"></div></div>
+  </section>
+
+  <!-- সেটিংস -->
+  <section id="tab-settings" class="hidden">
+    <div class="card">
+      <h2 data-i18n="tabSettings">সেটিংস</h2>
+      
+      <div class="setting-row">
+        <span data-i18n="setLang">ভাষা (Language)</span>
+        <select id="setLang">
+          <option value="bn">বাংলা</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+
+      <div class="setting-row">
+        <span data-i18n="setTime">সময়ের ফরম্যাট</span>
+        <select id="setTime">
+          <option value="12">১২ ঘণ্টা</option>
+          <option value="24">২৪ ঘণ্টা</option>
+        </select>
+      </div>
+
+      <div class="setting-row">
+        <span data-i18n="setTheme">থিম</span>
+        <select id="setTheme">
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
+          <option value="emerald">Emerald</option>
+        </select>
+      </div>
+
+      <div class="setting-row">
+        <span data-i18n="setExam">পরীক্ষার তারিখ</span>
+        <input type="date" id="setExamDate" style="flex:0 0 140px;">
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 data-i18n="updateTitle">অ্যাপ আপডেট</h2>
+      <p class="hint" style="margin-top:0" data-i18n="updateHint">নতুন ফিচার পেতে GitHub থেকে নতুন APK ডাউনলোড করে ইনস্টল দিন।</p>
+      <button class="ghost" id="checkUpdateBtn" style="margin-top:10px" data-i18n="btnCheckUpdate">আপডেট চেক করুন</button>
+    </div>
   </section>
 </main>
 
 <script>
-const KEY = 'my-planner-v2', OLD_KEY = 'my-planner-v1';
-const DAYS = ['রবি','সোম','মঙ্গল','বুধ','বৃহ','শুক্র','শনি'];
-// বোর্ড অনুযায়ী ডিফল্ট সময় (HH:MM, ২৪ ঘণ্টা)
-// skip: 'fri' = শুক্রবারে বাদ, only: 'fri' = শুধু শুক্রবারে, notify: নোটিফিকেশন দেবে কি না
+const KEY = 'my-planner-v3', OLD_KEY = 'my-planner-v2';
+const DAYS_BN = ['রবি','সোম','মঙ্গল','বুধ','বৃহ','শুক্র','শনি'];
+const DAYS_EN = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+const i18n = {
+  bn: {
+    tabToday:'আজ', tabPrayer:'নামাজের সময়', tabRoutine:'রুটিন', tabTasks:'কাজ', tabHabits:'অভ্যাস', tabReminders:'রিমাইন্ডার', tabSettings:'সেটিংস',
+    uniTitle:'🎓 আমার ভার্সিটি', days:'দিন', hours:'ঘণ্টা', mins:'মিনিট', secs:'সেকেন্ড', examStart:'মিড টার্ম পরীক্ষা শুরু:',
+    nextPrayer:'পরবর্তী ওয়াক্ত', todayPrayers:'আজকের নামাজের সময়', todayRoutine:'আজকের রুটিন', todayTasks:'আজকের কাজ', todayHabits:'আজকের অভ্যাস',
+    prayerTimesTitle:'নামাজ ও সেহরি-ইফতারের সময়', resetPrayers:'মসজিদের বোর্ডের সময়ে ফিরুন', prayerHint:'সময় দিন অনুযায়ী বদলায়।',
+    addRoutine:'রুটিন যোগ করুন', routinePh:'যেমন: ক্লাস, পড়া', btnAdd:'যোগ করুন', allRoutine:'সব রুটিন',
+    newTask:'নতুন কাজ', taskPh:'কাজের নাম', allTasks:'সব কাজ', newHabit:'নতুন অভ্যাস', habitPh:'যেমন: ৩০ মিনিট পড়া', allHabits:'সব অভ্যাস',
+    newReminder:'নতুন রিমাইন্ডার', reminderPh:'কী মনে করাবো?', btnSet:'সেট করুন', btnNotif:'নোটিফিকেশন চালু করুন', allReminders:'সব রিমাইন্ডার',
+    setLang:'ভাষা (Language)', setTime:'সময়ের ফরম্যাট', setTheme:'থিম', setExam:'পরীক্ষার তারিখ', updateTitle:'অ্যাপ আপডেট', updateHint:'নতুন ফিচার পেতে GitHub থেকে নতুন APK ইনস্টল দিন।', btnCheckUpdate:'আপডেট চেক করুন',
+    sun:'রবি', mon:'সোম', tue:'মঙ্গল', wed:'বুধ', thu:'বৃহ', fri:'শুক্র', sat:'শনি',
+    emptyRoutine:'কোনো রুটিন নেই', emptyTask:'কোনো কাজ নেই', emptyHabit:'কোনো অভ্যাস নেই', emptyReminder:'কোনো রিমাইন্ডার নেই',
+    now:'এখন', streak:'দিনের ধারা', total:'মোট', daysTxt:'দিন'
+  },
+  en: {
+    tabToday:'Today', tabPrayer:'Prayer Times', tabRoutine:'Routine', tabTasks:'Tasks', tabHabits:'Habits', tabReminders:'Reminders', tabSettings:'Settings',
+    uniTitle:'🎓 My Varsity', days:'Days', hours:'Hours', mins:'Mins', secs:'Secs', examStart:'Mid Term Exam Starts:',
+    nextPrayer:'Next Prayer', todayPrayers:'Today\'s Prayers', todayRoutine:'Today\'s Routine', todayTasks:'Today\'s Tasks', todayHabits:'Today\'s Habits',
+    prayerTimesTitle:'Prayer & Sehri-Iftar Times', resetPrayers:'Reset to Mosque Board', prayerHint:'Times change daily.',
+    addRoutine:'Add Routine', routinePh:'e.g. Class, Study', btnAdd:'Add', allRoutine:'All Routines',
+    newTask:'New Task', taskPh:'Task name', allTasks:'All Tasks', newHabit:'New Habit', habitPh:'e.g. 30 mins study', allHabits:'All Habits',
+    newReminder:'New Reminder', reminderPh:'What to remind?', btnSet:'Set', btnNotif:'Enable Notifications', allReminders:'All Reminders',
+    setLang:'Language', setTime:'Time Format', setTheme:'Theme', setExam:'Exam Date', updateTitle:'App Update', updateHint:'Download new APK from GitHub to get updates.', btnCheckUpdate:'Check for Update',
+    sun:'Sun', mon:'Mon', tue:'Tue', wed:'Wed', thu:'Thu', fri:'Fri', sat:'Sat',
+    emptyRoutine:'No routine', emptyTask:'No tasks', emptyHabit:'No habits', emptyReminder:'No reminders',
+    now:'Now', streak:'day streak', total:'Total', daysTxt:'days'
+  }
+};
+
 const DEFAULT_PRAYERS = [
-  {k:'fajr',    n:'ফজর',         t:'05:50', notify:true},
-  {k:'sunrise', n:'সূর্যোদয়',   t:'06:20', notify:false},
-  {k:'zuhr',    n:'যোহর',        t:'13:15', notify:true, skip:'fri'},
-  {k:'jumma',   n:"জুমু'আ",      t:'13:30', notify:true, only:'fri'},
-  {k:'asr',     n:'আসর',         t:'16:00', notify:true},
-  {k:'maghrib', n:'মাগরিব',      t:'17:13', notify:true},
-  {k:'isha',    n:'এশা',         t:'19:30', notify:true},
-  {k:'sehri',   n:'সেহরি শেষ',   t:'04:55', notify:false, info:true},
+  {k:'fajr',    n:'ফজর',         nEn:'Fajr',    t:'05:50', notify:true},
+  {k:'sunrise', n:'সূর্যোদয়',   nEn:'Sunrise', t:'06:20', notify:false},
+  {k:'zuhr',    n:'যোহর',        nEn:'Dhuhr',   t:'13:15', notify:true, skip:'fri'},
+  {k:'jumma',   n:"জুমু'আ",      nEn:'Jummah',  t:'13:30', notify:true, only:'fri'},
+  {k:'asr',     n:'আসর',         nEn:'Asr',     t:'16:00', notify:true},
+  {k:'maghrib', n:'মাগরিব',      nEn:'Maghrib', t:'17:13', notify:true},
+  {k:'isha',    n:'এশা',         nEn:'Isha',    t:'19:30', notify:true},
+  {k:'sehri',   n:'সেহরি শেষ',   nEn:'Sehri End',t:'04:55', notify:false, info:true},
 ];
 
 let state = load();
 let lastMin = -1;
 
 function load() {
-  const empty = {prayers:null, routine:[], tasks:[], habits:[], reminders:[]};
+  const empty = {
+    settings: {lang:'bn', timeFormat:'12', theme:'dark', examDate:'2024-12-17'},
+    prayers:null, routine:[], tasks:[], habits:[], reminders:[]
+  };
   try {
     const raw = localStorage.getItem(KEY) || localStorage.getItem(OLD_KEY);
     return Object.assign(empty, raw ? JSON.parse(raw) : {});
@@ -236,15 +358,30 @@ function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
 const pad = n => String(n).padStart(2,'0');
 const bn = s => String(s).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+const num = n => state.settings.lang === 'bn' ? bn(n) : String(n);
 const dateKey = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const prayers = () => state.prayers || DEFAULT_PRAYERS;
+const T = key => i18n[state.settings.lang][key] || key;
 
-function fmt12(hhmm) {
-  const [h, m] = hhmm.split(':').map(Number);
-  const period = h < 4 ? 'রাত' : h < 12 ? 'সকাল' : h < 16 ? 'দুপুর' : h < 18 ? 'বিকাল' : h < 20 ? 'সন্ধ্যা' : 'রাত';
-  return bn(`${h % 12 || 12}:${pad(m)}`) + ' ' + period;
+function applyLang() {
+  document.querySelectorAll('[data-i18n]').forEach(el => el.innerText = T(el.dataset.i18n));
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => el.placeholder = T(el.dataset.i18nPh));
+  document.body.className = 'theme-' + state.settings.theme;
+  
+  document.getElementById('setLang').value = state.settings.lang;
+  document.getElementById('setTime').value = state.settings.timeFormat;
+  document.getElementById('setTheme').value = state.settings.theme;
+  document.getElementById('setExamDate').value = state.settings.examDate;
 }
+
+function fmtTime(hhmm) {
+  const [h, m] = hhmm.split(':').map(Number);
+  if (state.settings.timeFormat === '24') return `${pad(h)}:${pad(m)}`;
+  const period = h < 4 ? (state.settings.lang==='bn'?'রাত':'Night') : h < 12 ? (state.settings.lang==='bn'?'সকাল':'AM') : h < 16 ? (state.settings.lang==='bn'?'দুপুর':'Noon') : h < 18 ? (state.settings.lang==='bn'?'বিকাল':'PM') : h < 20 ? (state.settings.lang==='bn'?'সন্ধ্যা':'Eve') : (state.settings.lang==='bn'?'রাত':'Night');
+  return num(`${h % 12 || 12}:${pad(m)}`) + ' ' + period;
+}
+
 function atDate(hhmm, dayOffset = 0) {
   const [h, m] = hhmm.split(':').map(Number);
   const d = new Date(); d.setDate(d.getDate() + dayOffset); d.setHours(h, m, 0, 0); return d;
@@ -254,6 +391,16 @@ function todaysPrayers() {
   return prayers().filter(p => !(fri && p.skip === 'fri') && !(!fri && p.only === 'fri'));
 }
 
+// সেটিংস ইভেন্ট
+setLang.onchange = e => { state.settings.lang = e.target.value; save(); applyLang(); render(); tick(); };
+setTime.onchange = e => { state.settings.timeFormat = e.target.value; save(); render(); tick(); };
+setTheme.onchange = e => { state.settings.theme = e.target.value; save(); applyLang(); };
+setExamDate.onchange = e => { state.settings.examDate = e.target.value; save(); tick(); };
+
+checkUpdateBtn.onclick = () => {
+  alert("সর্বশেষ আপডেট পেতে গিটহাব (GitHub) এর Actions ট্যাবে যান এবং নতুন APK ডাউনলোড করে ইনস্টল দিন।");
+};
+
 // ট্যাব
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
   document.querySelectorAll('nav button').forEach(x => x.classList.toggle('active', x === b));
@@ -262,204 +409,122 @@ document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
 });
 
 // ফর্ম
-routineForm.onsubmit = e => {
-  e.preventDefault();
-  const days = [...document.querySelectorAll('#rDays input:checked')].map(c => +c.value);
-  if (!days.length) return alert('অন্তত একটা দিন বেছে নিন');
-  state.routine.push({id:uid(), time:rTime.value, label:rLabel.value.trim(), days});
-  state.routine.sort((a,b) => a.time.localeCompare(b.time));
-  save(); e.target.reset(); render();
-};
-taskForm.onsubmit = e => {
-  e.preventDefault();
-  state.tasks.push({id:uid(), text:tText.value.trim(), date:tDate.value || '', done:false});
-  save(); e.target.reset(); render();
-};
-habitForm.onsubmit = e => {
-  e.preventDefault();
-  state.habits.push({id:uid(), name:hName.value.trim(), done:{}});
-  save(); e.target.reset(); render();
-};
-reminderForm.onsubmit = e => {
-  e.preventDefault();
-  state.reminders.push({id:uid(), time:mTime.value, text:mText.value.trim()});
-  state.reminders.sort((a,b) => a.time.localeCompare(b.time));
-  save(); e.target.reset(); render();
-};
-permBtn.onclick = async () => {
-  if (!('Notification' in window)) return alert('এই ব্রাউজারে নোটিফিকেশন সাপোর্ট নেই');
-  const p = await Notification.requestPermission();
-  alert(p === 'granted' ? 'নোটিফিকেশন চালু হয়েছে' : 'নোটিফিকেশন অনুমতি দেওয়া হয়নি');
-};
+routineForm.onsubmit = e => { e.preventDefault(); const days = [...document.querySelectorAll('#rDays input:checked')].map(c => +c.value); if(!days.length) return alert('Select day'); state.routine.push({id:uid(), time:rTime.value, label:rLabel.value.trim(), days}); state.routine.sort((a,b) => a.time.localeCompare(b.time)); save(); e.target.reset(); render(); };
+taskForm.onsubmit = e => { e.preventDefault(); state.tasks.push({id:uid(), text:tText.value.trim(), date:tDate.value || '', done:false}); save(); e.target.reset(); render(); };
+habitForm.onsubmit = e => { e.preventDefault(); state.habits.push({id:uid(), name:hName.value.trim(), done:{}}); save(); e.target.reset(); render(); };
+reminderForm.onsubmit = e => { e.preventDefault(); state.reminders.push({id:uid(), time:mTime.value, text:mText.value.trim()}); state.reminders.sort((a,b) => a.time.localeCompare(b.time)); save(); e.target.reset(); render(); };
+permBtn.onclick = async () => { if(!('Notification' in window)) return; await Notification.requestPermission(); alert('Done'); };
 resetPrayers.onclick = () => { state.prayers = null; save(); render(); };
 
-function setPrayer(k, val) {
-  if (!val) return;
-  state.prayers = prayers().map(p => p.k === k ? {...p, t:val} : p);
-  save(); render();
-}
+function setPrayer(k, val) { if (!val) return; state.prayers = prayers().map(p => p.k === k ? {...p, t:val} : p); save(); render(); }
 function del(list, id) { state[list] = state[list].filter(x => x.id !== id); save(); render(); }
 function toggleTask(id) { const t = state.tasks.find(x => x.id === id); t.done = !t.done; save(); render(); }
-function toggleHabit(id, date) {
-  const h = state.habits.find(x => x.id === id);
-  h.done[date] ? delete h.done[date] : (h.done[date] = true);
-  save(); render();
-}
-function streak(h) {
-  let n = 0; const d = new Date();
-  while (h.done[dateKey(d)]) { n++; d.setDate(d.getDate() - 1); }
-  return n;
-}
+function toggleHabit(id, date) { const h = state.habits.find(x => x.id === id); h.done[date] ? delete h.done[date] : (h.done[date] = true); save(); render(); }
+function streak(h) { let n = 0; const d = new Date(); while (h.done[dateKey(d)]) { n++; d.setDate(d.getDate() - 1); } return n; }
 
-// ঘড়ি ও পরবর্তী নামাজ
+// টিক ও কাউন্টডাউন
 function tick() {
   const now = new Date();
-  clock.innerHTML = `${bn(pad(now.getHours()))}:${bn(pad(now.getMinutes()))}<small>:${bn(pad(now.getSeconds()))}</small>`;
-  dateLine.textContent = now.toLocaleDateString('bn-BD', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+  clock.innerHTML = `${num(pad(now.getHours()))}:${num(pad(now.getMinutes()))}<small>:${num(pad(now.getSeconds()))}</small>`;
+  dateLine.textContent = now.toLocaleDateString(state.settings.lang === 'bn' ? 'bn-BD' : 'en-US', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+
+  // ভার্সিটি কাউন্টডাউন
+  const examTime = new Date(state.settings.examDate + 'T09:00:00').getTime();
+  const diffExam = examTime - now.getTime();
+  if (diffExam > 0) {
+    const d = Math.floor(diffExam / 86400000);
+    const h = Math.floor((diffExam % 86400000) / 3600000);
+    const m = Math.floor((diffExam % 3600000) / 60000);
+    const s = Math.floor((diffExam % 60000) / 1000);
+    cdDays.textContent = num(d); cdHours.textContent = num(pad(h));
+    cdMins.textContent = num(pad(m)); cdSecs.textContent = num(pad(s));
+  } else {
+    cdDays.textContent = '0'; cdHours.textContent = '0'; cdMins.textContent = '0'; cdSecs.textContent = '0';
+    examTitle.textContent = T('examStart') + ' ' + num(state.settings.examDate);
+  }
 
   const next = nextPrayer(now);
   if (next) {
-    nextName.textContent = next.p.n;
+    nextName.textContent = state.settings.lang === 'bn' ? next.p.n : next.p.nEn;
     const diff = Math.max(0, next.at - now);
     const h = Math.floor(diff / 3600000), m = Math.floor(diff % 3600000 / 60000), s = Math.floor(diff % 60000 / 1000);
-    nextCd.textContent = `আর ${bn(h)} ঘণ্টা ${bn(pad(m))} মিনিট ${bn(pad(s))} সেকেন্ড বাকি (${fmt12(next.p.t)})`;
+    nextCd.textContent = `${T('nextPrayer')}: ${num(h)} ${T('hours')} ${num(pad(m))} ${T('mins')} ${num(pad(s))} ${T('secs')} (${fmtTime(next.p.t)})`;
   }
-
   const minute = now.getHours() * 60 + now.getMinutes();
-  if (minute !== lastMin) {
-    lastMin = minute;
-    checkAlerts(now);
-    render();
-  }
+  if (minute !== lastMin) { lastMin = minute; checkAlerts(now); render(); }
 }
+
 function nextPrayer(now) {
   const list = todaysPrayers().filter(p => !p.info);
   for (const p of list) { const at = atDate(p.t); if (at > now) return {p, at}; }
-  const first = list[0];
-  return first ? {p:first, at:atDate(first.t, 1)} : null;
+  const first = list[0]; return first ? {p:first, at:atDate(first.t, 1)} : null;
 }
 
 // নোটিফিকেশন
 const fired = new Set();
-function notify(msg) {
-  if ('Notification' in window && Notification.permission === 'granted') new Notification('প্ল্যানার', {body: msg});
-  else alert(msg);
-}
+function notify(msg) { if ('Notification' in window && Notification.permission === 'granted') new Notification('প্ল্যানার', {body: msg}); else alert(msg); }
 function checkAlerts(now) {
   const hm = pad(now.getHours()) + ':' + pad(now.getMinutes());
   const dk = dateKey(now);
-  todaysPrayers().forEach(p => {
-    const k = dk + 'p' + p.k;
-    if (p.notify && p.t === hm && !fired.has(k)) { fired.add(k); notify('এখন ' + p.n + ' এর ওয়াক্ত'); }
-  });
-  state.reminders.forEach(r => {
-    const k = dk + r.id;
-    if (r.time === hm && !fired.has(k)) { fired.add(k); notify(r.text); }
-  });
-  state.routine.forEach(r => {
-    const k = dk + 'r' + r.id;
-    if (r.time === hm && r.days.includes(now.getDay()) && !fired.has(k)) { fired.add(k); notify('এখন: ' + r.label); }
-  });
+  todaysPrayers().forEach(p => { const k = dk + 'p' + p.k; if (p.notify && p.t === hm && !fired.has(k)) { fired.add(k); notify((state.settings.lang==='bn'?p.n:p.nEn)); } });
+  state.reminders.forEach(r => { const k = dk + r.id; if (r.time === hm && !fired.has(k)) { fired.add(k); notify(r.text); } });
+  state.routine.forEach(r => { const k = dk + 'r' + r.id; if (r.time === hm && r.days.includes(now.getDay()) && !fired.has(k)) { fired.add(k); notify(r.label); } });
 }
 
 // রেন্ডার
 function render() {
   const now = new Date(), t = dateKey(now), dow = now.getDay();
-
   const cur = nextPrayer(now);
+
   prayerGrid.innerHTML = todaysPrayers().filter(p => !p.info).map(p => {
-    const past = atDate(p.t) <= now;
-    const isNow = cur && cur.p.k === p.k;
-    return `<div class="pbox ${past ? 'past' : ''} ${isNow ? 'now' : ''}"><div class="pn">${esc(p.n)}</div><div class="pt">${fmt12(p.t)}</div></div>`;
+    const past = atDate(p.t) <= now, isNow = cur && cur.p.k === p.k;
+    return `<div class="pbox ${past ? 'past' : ''} ${isNow ? 'now' : ''}"><div class="pn">${state.settings.lang==='bn'?esc(p.n):esc(p.nEn)}</div><div class="pt">${fmtTime(p.t)}</div></div>`;
   }).join('');
 
-  prayerEdit.innerHTML = prayers().map(p =>
-    `<div class="pedit"><span>${esc(p.n)}${p.only ? ' (শুক্রবার)' : ''}${p.info ? ' (তথ্য)' : ''}</span>
-     <input type="time" value="${p.t}" onchange="setPrayer('${p.k}', this.value)"></div>`).join('');
+  prayerEdit.innerHTML = prayers().map(p => `<div class="pedit"><span>${state.settings.lang==='bn'?esc(p.n):esc(p.nEn)}</span><input type="time" value="${p.t}" onchange="setPrayer('${p.k}', this.value)"></div>`).join('');
 
   const rToday = state.routine.filter(r => r.days.includes(dow));
-  todayRoutine.innerHTML = rToday.length ? rToday.map(r =>
-    `<div class="row"><div class="txt"><b>${bn(r.time)}</b> ${esc(r.label)}</div></div>`).join('')
-    : '<div class="empty">আজকের রুটিন নেই</div>';
+  todayRoutine.innerHTML = rToday.length ? rToday.map(r => `<div class="row"><div class="txt"><b>${fmtTime(r.time)}</b> ${esc(r.label)}</div></div>`).join('') : `<div class="empty">${T('emptyRoutine')}</div>`;
 
   const tToday = state.tasks.filter(x => !x.date || x.date <= t);
-  todayTasks.innerHTML = tToday.length ? tToday.map(taskRow).join('') : '<div class="empty">আজকের কাজ নেই</div>';
+  todayTasks.innerHTML = tToday.length ? tToday.map(taskRow).join('') : `<div class="empty">${T('emptyTask')}</div>`;
 
-  todayHabits.innerHTML = state.habits.length ? state.habits.map(h =>
-    `<div class="row"><button class="check ${h.done[t]?'on':''}" onclick="toggleHabit('${h.id}','${t}')">${h.done[t]?'✓':''}</button>
-     <div class="txt">${esc(h.name)}<div class="sub"><span class="streak">🔥 ${bn(streak(h))} দিনের ধারা</span></div></div></div>`).join('')
-    : '<div class="empty">কোনো অভ্যাস যোগ করা হয়নি</div>';
+  todayHabits.innerHTML = state.habits.length ? state.habits.map(h => `<div class="row"><button class="check ${h.done[t]?'on':''}" onclick="toggleHabit('${h.id}','${t}')">${h.done[t]?'✓':''}</button><div class="txt">${esc(h.name)}<div class="sub"><span class="streak">🔥 ${num(streak(h))} ${T('streak')}</span></div></div></div>`).join('') : `<div class="empty">${T('emptyHabit')}</div>`;
 
-  routineList.innerHTML = state.routine.length ? state.routine.map(r =>
-    `<div class="row"><div class="txt"><b>${bn(r.time)}</b> ${esc(r.label)}<div class="sub">${r.days.map(d=>DAYS[d]).join(', ')}</div></div>
-     <button class="del" onclick="del('routine','${r.id}')">×</button></div>`).join('')
-    : '<div class="empty">কোনো রুটিন নেই</div>';
+  const DAYS = state.settings.lang === 'bn' ? DAYS_BN : DAYS_EN;
+  routineList.innerHTML = state.routine.length ? state.routine.map(r => `<div class="row"><div class="txt"><b>${fmtTime(r.time)}</b> ${esc(r.label)}<div class="sub">${r.days.map(d=>DAYS[d]).join(', ')}</div></div><button class="del" onclick="del('routine','${r.id}')">×</button></div>`).join('') : `<div class="empty">${T('emptyRoutine')}</div>`;
 
-  taskList.innerHTML = state.tasks.length ? state.tasks.map(taskRow).join('') : '<div class="empty">কোনো কাজ নেই</div>';
-
-  habitList.innerHTML = state.habits.length ? state.habits.map(h =>
-    `<div class="row"><div class="txt">${esc(h.name)}<div class="sub"><span class="streak">🔥 ${bn(streak(h))} দিন</span> • মোট ${bn(Object.keys(h.done).length)} দিন</div></div>
-     <button class="del" onclick="del('habits','${h.id}')">×</button></div>`).join('')
-    : '<div class="empty">কোনো অভ্যাস নেই</div>';
-
-  reminderList.innerHTML = state.reminders.length ? state.reminders.map(r =>
-    `<div class="row"><div class="txt"><b>${bn(r.time)}</b> ${esc(r.text)}</div>
-     <button class="del" onclick="del('reminders','${r.id}')">×</button></div>`).join('')
-    : '<div class="empty">কোনো রিমাইন্ডার নেই</div>';
+  taskList.innerHTML = state.tasks.length ? state.tasks.map(taskRow).join('') : `<div class="empty">${T('emptyTask')}</div>`;
+  habitList.innerHTML = state.habits.length ? state.habits.map(h => `<div class="row"><div class="txt">${esc(h.name)}<div class="sub"><span class="streak">🔥 ${num(streak(h))} ${T('streak')}</span> • ${T('total')} ${num(Object.keys(h.done).length)} ${T('daysTxt')}</div></div><button class="del" onclick="del('habits','${h.id}')">×</button></div>`).join('') : `<div class="empty">${T('emptyHabit')}</div>`;
+  reminderList.innerHTML = state.reminders.length ? state.reminders.map(r => `<div class="row"><div class="txt"><b>${fmtTime(r.time)}</b> ${esc(r.text)}</div><button class="del" onclick="del('reminders','${r.id}')">×</button></div>`).join('') : `<div class="empty">${T('emptyReminder')}</div>`;
 }
 function taskRow(x) {
-  return `<div class="row"><button class="check ${x.done?'on':''}" onclick="toggleTask('${x.id}')">${x.done?'✓':''}</button>
-    <div class="txt" style="${x.done?'text-decoration:line-through;opacity:.5':''}">${esc(x.text)}${x.date?`<div class="sub">${bn(x.date)}</div>`:''}</div>
-    <button class="del" onclick="del('tasks','${x.id}')">×</button></div>`;
+  return `<div class="row"><button class="check ${x.done?'on':''}" onclick="toggleTask('${x.id}')">${x.done?'✓':''}</button><div class="txt" style="${x.done?'text-decoration:line-through;opacity:.5':''}">${esc(x.text)}${x.date?`<div class="sub">${num(x.date)}</div>`:''}</div><button class="del" onclick="del('tasks','${x.id}')">×</button></div>`;
 }
 
-setInterval(tick, 1000);
-tick(); render();
-</script>
-  <script>
-/* ==== নেটিভ অ্যালার্ম ব্রিজ ==== */
+// নেটিভ অ্যালার্ম ব্রিজ (আগের মতোই)
 (function () {
   if (!window.Android) return;
-
   const PID = {fajr:101, sunrise:102, zuhr:103, jumma:104, asr:105, maghrib:106, isha:107, sehri:108};
-  const ALL = 127;
-  let ids = [];
-
+  const ALL = 127; let ids = [];
   function hash(s) { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return 2000 + Math.abs(h) % 800000; }
-
   function sync() {
-    ids.forEach(id => { try { Android.cancel(id); } catch (e) {} });
-    ids = [];
-    const add = (id, h, m, days, t, b) => {
-      try { Android.scheduleDaily(id, h, m, days, t, b); ids.push(id); } catch (e) {}
-    };
-
+    ids.forEach(id => { try { Android.cancel(id); } catch (e) {} }); ids = [];
+    const add = (id, h, m, days, t, b) => { try { Android.scheduleDaily(id, h, m, days, t, b); ids.push(id); } catch (e) {} };
     prayers().forEach(p => {
-      const id = PID[p.k];
-      if (!id || !p.notify) return;
-      let mask = ALL;
-      if (p.skip === 'fri') mask = ALL & ~(1 << 5);
-      if (p.only === 'fri') mask = 1 << 5;
-      const [h, m] = p.t.split(':').map(Number);
-      add(id, h, m, mask, 'নামাজের সময়', 'এখন ' + p.n + ' এর ওয়াক্ত');
+      const id = PID[p.k]; if (!id || !p.notify) return;
+      let mask = ALL; if (p.skip === 'fri') mask = ALL & ~(1 << 5); if (p.only === 'fri') mask = 1 << 5;
+      const [h, m] = p.t.split(':').map(Number); add(id, h, m, mask, 'নামাজের সময়', 'এখন ' + p.n + ' এর ওয়াক্ত');
     });
-
-    state.routine.forEach(r => {
-      const [h, m] = r.time.split(':').map(Number);
-      const mask = r.days.reduce((a, d) => a | (1 << d), 0);
-      add(hash('r' + r.id), h, m, mask, 'রুটিন', r.label);
-    });
-
-    state.reminders.forEach(r => {
-      const [h, m] = r.time.split(':').map(Number);
-      add(hash('m' + r.id), h, m, ALL, 'মনে করানো', r.text);
-    });
+    state.routine.forEach(r => { const [h, m] = r.time.split(':').map(Number); const mask = r.days.reduce((a, d) => a | (1 << d), 0); add(hash('r' + r.id), h, m, mask, 'রুটিন', r.label); });
+    state.reminders.forEach(r => { const [h, m] = r.time.split(':').map(Number); add(hash('m' + r.id), h, m, ALL, 'মনে করানো', r.text); });
   }
-
-  const _save = save;
-  save = function () { _save(); sync(); };
-  sync();
+  const _save = save; save = function () { _save(); sync(); }; sync();
 })();
+
+applyLang();
+setInterval(tick, 1000);
+tick(); render();
 </script>
 </body>
 </html>
