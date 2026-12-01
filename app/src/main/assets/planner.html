@@ -213,13 +213,15 @@
     <div class="card">
       <h2 id="hUpd"></h2>
       <p class="hint" id="updHint"></p>
+      <button class="ghost" id="checkUpdateBtn" style="margin-top:10px"></button>
     </div>
   </section>
 </main>
 
 <script>
-const KEY = 'my-planner-v5', OLD_KEYS = ['my-planner-v4', 'my-planner-v3'];
+const KEY = 'my-planner-v6', OLD_KEYS = ['my-planner-v5', 'my-planner-v4', 'my-planner-v3'];
 const DEFAULT_SET = {lang:'bn', fmt:'12', theme:'dark', exam:'2026-12-17', cd:'2026-01-01T00:00'};
+const CURRENT_VERSION = "2.1"; // build.gradle এর সাথে মিল রাখুন
 
 const L = {
   bn: {tabs:['আজ','নামাজ','রুটিন','কাজ','অভ্যাস','রিমাইন্ডার','সেটিংস'], uni:'🎓 মিড টার্ম পরীক্ষা', cdWait:'কাউন্টডাউন শুরু হবে', cdOn:'পরীক্ষার বাকি সময়', cdOver:'পরীক্ষা শুরু হয়ে গেছে!',
@@ -227,14 +229,16 @@ const L = {
        prE:'নামাজ ও সেহরি-ইফতার', reset:'বোর্ডের সময়ে ফিরুন', prH:'সময় দিন অনুযায়ী বদলায়, মাস শেষে বোর্ড দেখে আপডেট করুন।', now:'এখন',
        addRt:'রুটিন যোগ করুন', allRt:'সব রুটিন', newTk:'নতুন কাজ', allTk:'সব কাজ', newHb:'নতুন অভ্যাস', allHb:'সব অভ্যাস', newRm:'নতুন রিমাইন্ডার', allRm:'সব রিমাইন্ডার',
        add:'যোগ করুন', set:'সেট করুন', notif:'নোটিফিকেশন চালু করুন', set2:'সেটিংস', sLang:'ভাষা', sFmt:'সময়ের ফরম্যাট', sTheme:'থিম', sExam:'পরীক্ষার তারিখ', sCd:'কাউন্টডাউন শুরুর তারিখ',
-       upd:'অ্যাপ আপডেট', updH:'নতুন ফিচার পেতে নতুন APK ইনস্টল করুন।', none:'কিছু নেই', streak:'দিনের ধারা', total:'মোট', rtPh:'যেমন: ক্লাস, পড়া', tkPh:'কাজের নাম', hbPh:'যেমন: ৩০ মিনিট পড়া', rmPh:'কী মনে করাবো?',
+       upd:'অ্যাপ আপডেট', updH:'নতুন ফিচার পেতে আপডেট চেক করুন।', btnCheckUpdate:'আপডেট চেক করুন', checking:'চেক করা হচ্ছে...', upToDate:'আপনার অ্যাপটি সর্বশেষ ভার্সনে আছেন!', updateFound:'নতুন আপডেট পাওয়া গেছে! ডাউনলোড করবেন?', errUpd:'আপডেট চেক করতে সমস্যা হয়েছে। ইন্টারনেট চেক করুন।',
+       none:'কিছু নেই', streak:'দিনের ধারা', total:'মোট', rtPh:'যেমন: ক্লাস, পড়া', tkPh:'কাজের নাম', hbPh:'যেমন: ৩০ মিনিট পড়া', rmPh:'কী মনে করাবো?',
        days:['রবি','সোম','মঙ্গল','বুধ','বৃহ','শুক্র','শনি'], names:{fajr:'ফজর',sunrise:'সূর্যোদয়',zuhr:'যোহর',jumma:"জুমু'আ",asr:'আসর',maghrib:'মাগরিব',isha:'এশা',sehri:'সেহরি শেষ'}},
   en: {tabs:['Today','Prayer','Routine','Tasks','Habits','Reminders','Settings'], uni:'🎓 Mid Term Exam', cdWait:'Countdown starts', cdOn:'Time left until exam', cdOver:'Exam has started!',
        d:'Days', h:'Hours', m:'Mins', s:'Secs', next:'Next prayer', left:'left', hp:"Today's Prayers", hr:"Today's Routine", ht:"Today's Tasks", hh:"Today's Habits",
        prE:'Prayer & Sehri-Iftar', reset:'Reset to mosque board', prH:'Times change daily. Update monthly from the mosque board.', now:'Now',
        addRt:'Add Routine', allRt:'All Routines', newTk:'New Task', allTk:'All Tasks', newHb:'New Habit', allHb:'All Habits', newRm:'New Reminder', allRm:'All Reminders',
        add:'Add', set:'Set', notif:'Enable Notifications', set2:'Settings', sLang:'Language', sFmt:'Time format', sTheme:'Theme', sExam:'Exam date', sCd:'Countdown start date',
-       upd:'App Update', updH:'Install the new APK to get updates.', none:'Nothing yet', streak:'day streak', total:'Total', rtPh:'e.g. Class, Study', tkPh:'Task name', hbPh:'e.g. 30 min study', rmPh:'What to remind?',
+       upd:'App Update', updH:'Check for updates to get new features.', btnCheckUpdate:'Check for Update', checking:'Checking...', upToDate:'Your app is up to date!', updateFound:'New update found! Download?', errUpd:'Failed to check updates. Check internet.',
+       none:'Nothing yet', streak:'day streak', total:'Total', rtPh:'e.g. Class, Study', tkPh:'Task name', hbPh:'e.g. 30 min study', rmPh:'What to remind?',
        days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], names:{fajr:'Fajr',sunrise:'Sunrise',zuhr:'Dhuhr',jumma:"Jumu'ah",asr:'Asr',maghrib:'Maghrib',isha:'Isha',sehri:'Sehri End'}}
 };
 const DEFAULT_PRAYERS = [
@@ -249,7 +253,6 @@ function load() {
     const raw = localStorage.getItem(KEY) || OLD_KEYS.map(k => localStorage.getItem(k)).find(Boolean);
     const p = raw ? JSON.parse(raw) : {};
     base.settings = {...DEFAULT_SET, ...(p.settings || {})};
-    // পুরনো ভুল বছর (২০২৫) থাকলে ২০২৬-এ ঠিক করা
     if (!base.settings.exam || base.settings.exam < '2026-01-01') { base.settings.exam = DEFAULT_SET.exam; base.settings.cd = DEFAULT_SET.cd; }
     if (!base.settings.cd || base.settings.cd.length < 16 || base.settings.cd === '2026-12-14T18:00') base.settings.cd = DEFAULT_SET.cd;
     Object.assign(base, {prayers:p.prayers||null, routine:p.routine||[], tasks:p.tasks||[], habits:p.habits||[], reminders:p.reminders||[]});
@@ -360,6 +363,31 @@ setTheme.onchange = e => { S().theme = e.target.value; save(); applyTheme(); };
 setExam.onchange = e => { if (e.target.value) { S().exam = e.target.value; save(); tick(); } };
 setCd.onchange = e => { if (e.target.value) { S().cd = e.target.value; save(); tick(); } };
 
+// ---- আপডেট চেক লজিক ----
+document.getElementById('checkUpdateBtn').onclick = async () => {
+    const btn = document.getElementById('checkUpdateBtn');
+    btn.textContent = T().checking;
+    try {
+        const res = await fetch('https://raw.githubusercontent.com/mdtamimapps-arch/my-planner/main/version.json?t=' + Date.now());
+        const data = await res.json();
+        
+        if (data.versionName > CURRENT_VERSION) {
+            if (confirm(T().updateFound + " (v" + data.versionName + ")")) {
+                if (window.AndroidUpdate && window.AndroidUpdate.downloadFile) {
+                    window.AndroidUpdate.downloadFile(data.downloadUrl);
+                } else {
+                    window.open(data.downloadUrl, '_system');
+                }
+            }
+        } else {
+            alert(T().upToDate);
+        }
+    } catch (e) {
+        alert(T().errUpd);
+    }
+    btn.textContent = T().btnCheckUpdate;
+};
+
 // ---- টেক্সট ও থিম ----
 function applyTheme() { document.body.className = 'theme-' + S().theme; }
 function applyText() {
@@ -372,6 +400,7 @@ function applyText() {
   set('hAddRt', T_.addRt); set('hAllRt', T_.allRt); set('hNewTk', T_.newTk); set('hAllTk', T_.allTk);
   set('hNewHb', T_.newHb); set('hAllHb', T_.allHb); set('hNewRm', T_.newRm); set('hAllRm', T_.allRm);
   set('permBtn', T_.notif); set('hSet', T_.set2); set('hUpd', T_.upd); set('updHint', T_.updH);
+  set('checkUpdateBtn', T_.btnCheckUpdate);
   document.querySelectorAll('[data-add]').forEach(b => b.textContent = T_.add);
   document.querySelectorAll('[data-set]').forEach(b => b.textContent = T_.set);
   document.querySelectorAll('[data-k]').forEach(s => s.textContent = T_[s.dataset.k]);
