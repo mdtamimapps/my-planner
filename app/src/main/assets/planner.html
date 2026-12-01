@@ -11,11 +11,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root { --bg1:#0b1020; --bg2:#1a1640; --glass:rgba(255,255,255,.06); --line:rgba(255,255,255,.12);
-          --text:#f1f3fb; --muted:#9aa3c2; --accent:#f5c451; --accent2:#7c5cff; --ok:#34d399; --bad:#f87171; }
+          --text:#f1f3fb; --muted:#9aa3c2; --accent:#f5c451; --accent2:#7c5cff; --ok:#34d399; --bad:#f87171; --blue:#3b82f6; }
   body.theme-light { --bg1:#f4f6fc; --bg2:#e9ecfb; --glass:rgba(255,255,255,.7); --line:rgba(40,40,90,.12);
-          --text:#1b1f36; --muted:#5b6283; --accent:#b7791f; --accent2:#4f46e5; --ok:#059669; }
+          --text:#1b1f36; --muted:#5b6283; --accent:#b7791f; --accent2:#4f46e5; --ok:#059669; --blue:#2563eb; }
   body.theme-emerald { --bg1:#04211a; --bg2:#0b3b2e; --glass:rgba(255,255,255,.06); --line:rgba(52,211,153,.22);
-          --text:#ecfdf5; --muted:#86d7b5; --accent:#fcd34d; --accent2:#10b981; --ok:#34d399; }
+          --text:#ecfdf5; --muted:#86d7b5; --accent:#fcd34d; --accent2:#10b981; --ok:#34d399; --blue:#34d399; }
 
   * { box-sizing:border-box; }
   body {
@@ -25,7 +25,7 @@
                 linear-gradient(170deg, var(--bg2), var(--bg1)) fixed;
     padding: env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);
   }
-  .num, .clock, .cd-num, .pt, .next-name { font-family:'Poppins', 'Hind Siliguri', sans-serif; }
+  .num, .clock, .cd-num, .pt, .next-name, .prog-pct { font-family:'Poppins', 'Hind Siliguri', sans-serif; }
 
   header { position:sticky; top:0; z-index:5; padding:14px 16px 10px; text-align:center; backdrop-filter:blur(14px);
            background:color-mix(in srgb, var(--bg1) 80%, transparent); border-bottom:1px solid var(--line); }
@@ -81,7 +81,7 @@
   .row:last-child { border-bottom:0; }
   .row .txt { flex:1; word-break:break-word; }
   .row .sub { font-size:12px; color:var(--muted); margin-top:2px; }
-  .check { width:28px; height:28px; border-radius:9px; border:2px solid var(--accent); background:none; color:var(--text); cursor:pointer; flex-shrink:0; }
+  .check { width:28px; height:28px; border-radius:9px; border:2px solid var(--accent); background:none; color:var(--text); cursor:pointer; flex-shrink:0; display:flex; align-items:center; justify-content:center; transition:0.2s; }
   .check.on { background:var(--ok); border-color:var(--ok); color:#fff; }
   .del { background:none; border:0; color:var(--muted); font-size:20px; cursor:pointer; padding:0 4px; }
   .del:hover { color:var(--bad); }
@@ -95,7 +95,7 @@
   button.add { padding:11px 20px; border:0; border-radius:12px; cursor:pointer; font:700 14px 'Hind Siliguri',sans-serif;
                background:linear-gradient(135deg,var(--accent),#e0a526); color:#1a1200; }
   button.ghost { width:100%; padding:10px; border-radius:12px; cursor:pointer; background:transparent; color:var(--accent);
-                 border:1px solid var(--line); font:500 14px 'Hind Siliguri',sans-serif; }
+                 border:1px solid var(--line); font:500 14px 'Hind Siliguri',sans-serif; margin-top:8px; }
   .pedit, .setting { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 0; border-bottom:1px solid var(--line); }
   .pedit:last-child, .setting:last-child { border-bottom:0; }
   .pedit input, .setting select, .setting input { flex:0 0 140px; min-width:0; }
@@ -103,6 +103,28 @@
   .empty { color:var(--muted); font-size:14px; padding:8px 0; }
   .hint { font-size:12px; color:var(--muted); margin:10px 0 0; line-height:1.6; }
   .hidden { display:none !important; }
+
+  /* ট্র্যাকার স্টাইল */
+  .prog-card { text-align:center; padding:20px; }
+  .prog-title { font-size:16px; color:var(--muted); margin-bottom:10px; }
+  .prog-pct { font-size:42px; font-weight:700; color:var(--ok); margin-bottom:5px; }
+  .prog-bar { height:10px; background:rgba(255,255,255,.1); border-radius:5px; overflow:hidden; margin-top:10px; }
+  .prog-fill { height:100%; background:linear-gradient(90deg, var(--ok), var(--accent)); width:0%; transition:width 0.3s; }
+  .cat-title { font-size:14px; font-weight:700; color:var(--accent2); margin:15px 0 5px; display:flex; align-items:center; gap:6px; }
+  .habit-item { display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--line); }
+  .habit-item:last-child { border-bottom:0; }
+  .habit-item span { flex:1; font-size:14px; }
+  .habit-item.hidden-habit span { opacity:0.4; text-decoration:line-through; }
+  
+  /* ক্যালেন্ডার */
+  .cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; text-align:center; margin-top:10px; }
+  .cal-head { font-size:10px; color:var(--muted); }
+  .cal-day { padding:6px 0; border-radius:6px; font-size:12px; background:rgba(255,255,255,.05); position:relative; }
+  .cal-day.done-0 { background:rgba(255,255,255,.05); color:var(--muted); }
+  .cal-day.done-1 { background:rgba(245,196,81,.3); color:var(--text); }
+  .cal-day.done-2 { background:rgba(52,211,153,.5); color:#fff; }
+  .cal-day.done-3 { background:rgba(52,211,153,.9); color:#fff; font-weight:700; }
+  .cal-day.today { border:2px solid var(--accent); }
 </style>
 </head>
 <body>
@@ -115,7 +137,7 @@
   <button data-tab="prayer">নামাজ</button>
   <button data-tab="routine">রুটিন</button>
   <button data-tab="tasks">কাজ</button>
-  <button data-tab="habits">অভ্যাস</button>
+  <button data-tab="tracker">ট্র্যাকার</button>
   <button data-tab="reminders">রিমাইন্ডার</button>
   <button data-tab="settings">সেটিংস</button>
 </nav>
@@ -133,6 +155,47 @@
     <div class="card"><h2 id="hRt"></h2><div id="todayRoutine"></div></div>
     <div class="card"><h2 id="hTk"></h2><div id="todayTasks"></div></div>
     <div class="card"><h2 id="hHb"></h2><div id="todayHabits"></div></div>
+  </section>
+
+  <section id="tab-tracker" class="hidden">
+    <div class="card prog-card">
+      <div class="prog-title">আজকের সম্পন্ন কাজের অগ্রগতি</div>
+      <div class="prog-pct" id="dailyPct">০%</div>
+      <div class="prog-bar"><div class="prog-fill" id="dailyFill"></div></div>
+      <div style="font-size:12px; color:var(--muted); margin-top:8px;" id="dailyCount">০ / ০ সম্পন্ন</div>
+    </div>
+
+    <div class="card">
+      <h2>📅 আজকের চেকলিস্ট</h2>
+      <div id="checklistContainer"></div>
+    </div>
+
+    <div class="card">
+      <h2>📊 সাপ্তাহিক রিপোর্ট (৭ দিন)</h2>
+      <div id="weeklyReport" style="display:flex; justify-content:space-between; text-align:center; margin-top:10px;"></div>
+    </div>
+
+    <div class="card">
+      <h2>🗓️ মাসিক রিপোর্ট</h2>
+      <div class="cal-grid" id="monthlyCalendar"></div>
+    </div>
+
+    <div class="card">
+      <h2>⚙️ হ্যাবিট ম্যানেজ করুন</h2>
+      <form id="addHabitForm" style="margin-bottom:15px;">
+        <select id="newHabitCat">
+          <option value="Morning Routine">🌅 Morning Routine</option>
+          <option value="Islamic Activities">🕌 Islamic Activities</option>
+          <option value="Academic Study">📚 Academic Study</option>
+          <option value="Technical Skills">💻 Technical Skills</option>
+          <option value="Health & Fitness">🏃 Health & Fitness</option>
+          <option value="Night Routine">🌙 Night Routine</option>
+        </select>
+        <input type="text" id="newHabitName" placeholder="নতুন কাজের নাম" required>
+        <button class="add" type="submit">যোগ করুন</button>
+      </form>
+      <div id="manageHabitsList"></div>
+    </div>
   </section>
 
   <section id="tab-prayer" class="hidden">
@@ -174,17 +237,6 @@
     <div class="card"><h2 id="hAllTk"></h2><div id="taskList"></div></div>
   </section>
 
-  <section id="tab-habits" class="hidden">
-    <div class="card">
-      <h2 id="hNewHb"></h2>
-      <form id="habitForm">
-        <input type="text" id="hName" required>
-        <button class="add" type="submit" data-add></button>
-      </form>
-    </div>
-    <div class="card"><h2 id="hAllHb"></h2><div id="habitList"></div></div>
-  </section>
-
   <section id="tab-reminders" class="hidden">
     <div class="card">
       <h2 id="hNewRm"></h2>
@@ -219,26 +271,26 @@
 </main>
 
 <script>
-const KEY = 'my-planner-v6', OLD_KEYS = ['my-planner-v5', 'my-planner-v4', 'my-planner-v3'];
+const KEY = 'my-planner-v7', OLD_KEYS = ['my-planner-v6', 'my-planner-v5', 'my-planner-v4', 'my-planner-v3'];
 const DEFAULT_SET = {lang:'bn', fmt:'12', theme:'dark', exam:'2026-12-17', cd:'2026-01-01T00:00'};
-const CURRENT_VERSION = "2.1"; // build.gradle এর সাথে মিল রাখুন
+const CURRENT_VERSION = "2.2";
 
 const L = {
-  bn: {tabs:['আজ','নামাজ','রুটিন','কাজ','অভ্যাস','রিমাইন্ডার','সেটিংস'], uni:'🎓 মিড টার্ম পরীক্ষা', cdWait:'কাউন্টডাউন শুরু হবে', cdOn:'পরীক্ষার বাকি সময়', cdOver:'পরীক্ষা শুরু হয়ে গেছে!',
+  bn: {tabs:['আজ','নামাজ','রুটিন','কাজ','ট্র্যাকার','রিমাইন্ডার','সেটিংস'], uni:'🎓 মিড টার্ম পরীক্ষা', cdWait:'কাউন্টডাউন শুরু হবে', cdOn:'পরীক্ষার বাকি সময়', cdOver:'পরীক্ষা শুরু হয়ে গেছে!',
        d:'দিন', h:'ঘণ্টা', m:'মিনিট', s:'সেকেন্ড', next:'পরবর্তী ওয়াক্ত', left:'বাকি', hp:'আজকের নামাজ', hr:'আজকের রুটিন', ht:'আজকের কাজ', hh:'আজকের অভ্যাস',
        prE:'নামাজ ও সেহরি-ইফতার', reset:'বোর্ডের সময়ে ফিরুন', prH:'সময় দিন অনুযায়ী বদলায়, মাস শেষে বোর্ড দেখে আপডেট করুন।', now:'এখন',
        addRt:'রুটিন যোগ করুন', allRt:'সব রুটিন', newTk:'নতুন কাজ', allTk:'সব কাজ', newHb:'নতুন অভ্যাস', allHb:'সব অভ্যাস', newRm:'নতুন রিমাইন্ডার', allRm:'সব রিমাইন্ডার',
        add:'যোগ করুন', set:'সেট করুন', notif:'নোটিফিকেশন চালু করুন', set2:'সেটিংস', sLang:'ভাষা', sFmt:'সময়ের ফরম্যাট', sTheme:'থিম', sExam:'পরীক্ষার তারিখ', sCd:'কাউন্টডাউন শুরুর তারিখ',
        upd:'অ্যাপ আপডেট', updH:'নতুন ফিচার পেতে আপডেট চেক করুন।', btnCheckUpdate:'আপডেট চেক করুন', checking:'চেক করা হচ্ছে...', upToDate:'আপনার অ্যাপটি সর্বশেষ ভার্সনে আছেন!', updateFound:'নতুন আপডেট পাওয়া গেছে! ডাউনলোড করবেন?', errUpd:'আপডেট চেক করতে সমস্যা হয়েছে। ইন্টারনেট চেক করুন।',
-       none:'কিছু নেই', streak:'দিনের ধারা', total:'মোট', rtPh:'যেমন: ক্লাস, পড়া', tkPh:'কাজের নাম', hbPh:'যেমন: ৩০ মিনিট পড়া', rmPh:'কী মনে করাবো?',
+       none:'কিছু নেই', streak:'দিনের ধারা', total:'মোট', rtPh:'যেমন: ক্লাস, পড়া', tkPh:'কাজের নাম', hbPh:'নতুন কাজ', rmPh:'কী মনে করাবো?',
        days:['রবি','সোম','মঙ্গল','বুধ','বৃহ','শুক্র','শনি'], names:{fajr:'ফজর',sunrise:'সূর্যোদয়',zuhr:'যোহর',jumma:"জুমু'আ",asr:'আসর',maghrib:'মাগরিব',isha:'এশা',sehri:'সেহরি শেষ'}},
-  en: {tabs:['Today','Prayer','Routine','Tasks','Habits','Reminders','Settings'], uni:'🎓 Mid Term Exam', cdWait:'Countdown starts', cdOn:'Time left until exam', cdOver:'Exam has started!',
+  en: {tabs:['Today','Prayer','Routine','Tasks','Tracker','Reminders','Settings'], uni:'🎓 Mid Term Exam', cdWait:'Countdown starts', cdOn:'Time left until exam', cdOver:'Exam has started!',
        d:'Days', h:'Hours', m:'Mins', s:'Secs', next:'Next prayer', left:'left', hp:"Today's Prayers", hr:"Today's Routine", ht:"Today's Tasks", hh:"Today's Habits",
        prE:'Prayer & Sehri-Iftar', reset:'Reset to mosque board', prH:'Times change daily. Update monthly from the mosque board.', now:'Now',
        addRt:'Add Routine', allRt:'All Routines', newTk:'New Task', allTk:'All Tasks', newHb:'New Habit', allHb:'All Habits', newRm:'New Reminder', allRm:'All Reminders',
        add:'Add', set:'Set', notif:'Enable Notifications', set2:'Settings', sLang:'Language', sFmt:'Time format', sTheme:'Theme', sExam:'Exam date', sCd:'Countdown start date',
        upd:'App Update', updH:'Check for updates to get new features.', btnCheckUpdate:'Check for Update', checking:'Checking...', upToDate:'Your app is up to date!', updateFound:'New update found! Download?', errUpd:'Failed to check updates. Check internet.',
-       none:'Nothing yet', streak:'day streak', total:'Total', rtPh:'e.g. Class, Study', tkPh:'Task name', hbPh:'e.g. 30 min study', rmPh:'What to remind?',
+       none:'Nothing yet', streak:'day streak', total:'Total', rtPh:'e.g. Class', tkPh:'Task name', hbPh:'New habit', rmPh:'What to remind?',
        days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], names:{fajr:'Fajr',sunrise:'Sunrise',zuhr:'Dhuhr',jumma:"Jumu'ah",asr:'Asr',maghrib:'Maghrib',isha:'Isha',sehri:'Sehri End'}}
 };
 const DEFAULT_PRAYERS = [
@@ -247,15 +299,63 @@ const DEFAULT_PRAYERS = [
   {k:'isha',t:'19:30',notify:true}, {k:'sehri',t:'04:55',notify:false,info:true}
 ];
 
+// নতুন হ্যাবিট ট্র্যাকার ডেটা
+const DEFAULT_HABITS = [
+  { id:'h_wake', cat:'🌅 Morning Routine', name:'ভোরে ঘুম থেকে ওঠা', active:true },
+  { id:'h_bed', cat:'🌅 Morning Routine', name:'বিছানা গুছানো', active:true },
+  { id:'h_fresh', cat:'🌅 Morning Routine', name:'ফ্রেশ হওয়া', active:true },
+  { id:'h_fajr', cat:'🌅 Morning Routine', name:'ফজরের নামাজ', active:true },
+  { id:'h_quran_m', cat:'🌅 Morning Routine', name:'সকালের কুরআন তিলাওয়াত', active:true },
+  { id:'h_plan_m', cat:'🌅 Morning Routine', name:'দিনের পরিকল্পনা করা', active:true },
+
+  { id:'h_p_fajr', cat:'🕌 Islamic Activities', name:'ফজরের নামাজ', active:true },
+  { id:'h_p_zuhr', cat:'🕌 Islamic Activities', name:'জোহরের নামাজ', active:true },
+  { id:'h_p_asr', cat:'🕌 Islamic Activities', name:'আসরের নামাজ', active:true },
+  { id:'h_p_maghrib', cat:'🕌 Islamic Activities', name:'মাগরিবের নামাজ', active:true },
+  { id:'h_p_isha', cat:'🕌 Islamic Activities', name:'এশার নামাজ', active:true },
+  { id:'h_quran_i', cat:'🕌 Islamic Activities', name:'কুরআন শরীফ পড়া', active:true },
+  { id:'h_zikr', cat:'🕌 Islamic Activities', name:'সকাল ও সন্ধ্যার যিকির', active:true },
+
+  { id:'h_s_c', cat:'📚 Academic Study', name:'Structured Programming (C)', active:true },
+  { id:'h_s_math', cat:'📚 Academic Study', name:'Mathematics', active:true },
+  { id:'h_s_phy', cat:'📚 Academic Study', name:'Physics', active:true },
+  { id:'h_s_sra', cat:'📚 Academic Study', name:'SRA', active:true },
+  { id:'h_s_lab', cat:'📚 Academic Study', name:'Lab Preparation', active:true },
+  { id:'h_s_rev', cat:'📚 Academic Study', name:'Class Lecture Revision', active:true },
+  { id:'h_s_assign', cat:'📚 Academic Study', name:'Assignment / Academic Tasks', active:true },
+
+  { id:'h_t_code', cat:'💻 Technical Skills', name:'Coding Practice', active:true },
+  { id:'h_t_prob', cat:'💻 Technical Skills', name:'Problem Solving', active:true },
+  { id:'h_t_rev', cat:'💻 Technical Skills', name:'Programming Concepts Revision', active:true },
+  { id:'h_t_ui', cat:'💻 Technical Skills', name:'UI/UX Research', active:true },
+  { id:'h_t_dev', cat:'💻 Technical Skills', name:'Software Development Practice', active:true },
+  { id:'h_t_git', cat:'💻 Technical Skills', name:'GitHub Activity', active:true },
+  { id:'h_t_new', cat:'💻 Technical Skills', name:'New Technology Learning', active:true },
+
+  { id:'h_h_ex', cat:'🏃 Health & Fitness', name:'Exercise / Workout', active:true },
+  { id:'h_h_water', cat:'🏃 Health & Fitness', name:'পর্যাপ্ত পানি পান', active:true },
+  { id:'h_h_food', cat:'🏃 Health & Fitness', name:'স্বাস্থ্যকর খাবার', active:true },
+  { id:'h_h_sleep', cat:'🏃 Health & Fitness', name:'পর্যাপ্ত ঘুম', active:true },
+  { id:'h_h_walk', cat:'🏃 Health & Fitness', name:'কিছুক্ষণ হাঁটাহাঁটি', active:true },
+
+  { id:'h_n_rev', cat:'🌙 Night Routine', name:'দিনের কাজের হিসাব করা', active:true },
+  { id:'h_n_study', cat:'🌙 Night Routine', name:'আজকের পড়াশোনা রিভিশন', active:true },
+  { id:'h_n_plan', cat:'🌙 Night Routine', name:'আগামীকালের পরিকল্পনা', active:true },
+  { id:'h_n_screen', cat:'🌙 Night Routine', name:'ঘুমানোর আগে স্ক্রিন টাইম কমানো', active:true },
+  { id:'h_n_early', cat:'🌙 Night Routine', name:'সকালে তাড়াতাড়ি ঘুমানো', active:true }
+];
+
 function load() {
-  const base = {settings:{...DEFAULT_SET}, prayers:null, routine:[], tasks:[], habits:[], reminders:[]};
+  const base = {settings:{...DEFAULT_SET}, prayers:null, routine:[], tasks:[], habits:[], reminders:[], trackerHabits: [...DEFAULT_HABITS], trackerHistory: {}};
   try {
     const raw = localStorage.getItem(KEY) || OLD_KEYS.map(k => localStorage.getItem(k)).find(Boolean);
     const p = raw ? JSON.parse(raw) : {};
     base.settings = {...DEFAULT_SET, ...(p.settings || {})};
     if (!base.settings.exam || base.settings.exam < '2026-01-01') { base.settings.exam = DEFAULT_SET.exam; base.settings.cd = DEFAULT_SET.cd; }
-    if (!base.settings.cd || base.settings.cd.length < 16 || base.settings.cd === '2026-12-14T18:00') base.settings.cd = DEFAULT_SET.cd;
+    if (!base.settings.cd || base.settings.cd.length < 16) base.settings.cd = DEFAULT_SET.cd;
     Object.assign(base, {prayers:p.prayers||null, routine:p.routine||[], tasks:p.tasks||[], habits:p.habits||[], reminders:p.reminders||[]});
+    if (p.trackerHabits) base.trackerHabits = p.trackerHabits; 
+    if (p.trackerHistory) base.trackerHistory = p.trackerHistory;
   } catch {}
   return base;
 }
@@ -344,18 +444,41 @@ function checkAlerts(now) {
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
   document.querySelectorAll('nav button').forEach(x => x.classList.toggle('active', x === b));
   document.querySelectorAll('main > section').forEach(s => s.classList.toggle('hidden', s.id !== 'tab-'+b.dataset.tab));
+  render();
 });
 routineForm.onsubmit = e => { e.preventDefault(); const days = [...document.querySelectorAll('#rDays input:checked')].map(c => +c.value); if (!days.length) return; state.routine.push({id:uid(), time:rTime.value, label:rLabel.value.trim(), days}); state.routine.sort((a,b)=>a.time.localeCompare(b.time)); save(); e.target.reset(); render(); };
 taskForm.onsubmit = e => { e.preventDefault(); state.tasks.push({id:uid(), text:tText.value.trim(), date:tDate.value||'', done:false}); save(); e.target.reset(); render(); };
-habitForm.onsubmit = e => { e.preventDefault(); state.habits.push({id:uid(), name:hName.value.trim(), done:{}}); save(); e.target.reset(); render(); };
 reminderForm.onsubmit = e => { e.preventDefault(); state.reminders.push({id:uid(), time:mTime.value, text:mText.value.trim()}); state.reminders.sort((a,b)=>a.time.localeCompare(b.time)); save(); e.target.reset(); render(); };
+addHabitForm.onsubmit = e => {
+  e.preventDefault();
+  const cat = newHabitCat.value, name = newHabitName.value.trim();
+  if(!name) return;
+  state.trackerHabits.push({id:uid(), cat, name, active:true});
+  save(); e.target.reset(); render();
+};
 permBtn.onclick = async () => { if ('Notification' in window) await Notification.requestPermission(); };
 resetPrayers.onclick = () => { state.prayers = null; save(); render(); };
 function setPrayer(k, v) { if (!v) return; state.prayers = prayers().map(p => p.k === k ? {...p, t:v} : p); save(); render(); }
 function del(list, id) { state[list] = state[list].filter(x => x.id !== id); save(); render(); }
 function toggleTask(id) { const t = state.tasks.find(x => x.id === id); t.done = !t.done; save(); render(); }
-function toggleHabit(id, d) { const h = state.habits.find(x => x.id === id); h.done[d] ? delete h.done[d] : h.done[d] = true; save(); render(); }
-function streak(h) { let n = 0; const d = new Date(); while (h.done[dateKey(d)]) { n++; d.setDate(d.getDate()-1); } return n; }
+function toggleTrackerHabit(id) {
+  const dk = dateKey(new Date());
+  if (!state.trackerHistory[dk]) state.trackerHistory[dk] = [];
+  const idx = state.trackerHistory[dk].indexOf(id);
+  if (idx > -1) state.trackerHistory[dk].splice(idx, 1);
+  else state.trackerHistory[dk].push(id);
+  save(); render();
+}
+function toggleHabitActive(id) {
+  const h = state.trackerHabits.find(x => x.id === id);
+  if(h) { h.active = !h.active; save(); render(); }
+}
+function deleteTrackerHabit(id) {
+  if(confirm("আপনি কি এই কাজটি ডিলিট করতে চান?")) {
+    state.trackerHabits = state.trackerHabits.filter(x => x.id !== id);
+    save(); render();
+  }
+}
 
 setLang.onchange = e => { S().lang = e.target.value; save(); applyText(); render(); tick(); };
 setFmt.onchange = e => { S().fmt = e.target.value; save(); render(); tick(); };
@@ -370,7 +493,6 @@ document.getElementById('checkUpdateBtn').onclick = async () => {
     try {
         const res = await fetch('https://raw.githubusercontent.com/mdtamimapps-arch/my-planner/main/version.json?t=' + Date.now());
         const data = await res.json();
-        
         if (data.versionName > CURRENT_VERSION) {
             if (confirm(T().updateFound + " (v" + data.versionName + ")")) {
                 if (window.AndroidUpdate && window.AndroidUpdate.downloadFile) {
@@ -394,17 +516,17 @@ function applyText() {
   const T_ = T();
   document.documentElement.lang = S().lang;
   document.querySelectorAll('nav button').forEach((b,i) => b.textContent = T_.tabs[i]);
-  const set = (id, v) => document.getElementById(id).textContent = v;
+  const set = (id, v) => { const el = document.getElementById(id); if(el) el.textContent = v; };
   set('hPrayer', T_.hp); set('hRt', T_.hr); set('hTk', T_.ht); set('hHb', T_.hh);
   set('hPrEdit', T_.prE); set('resetPrayers', T_.reset); set('prHint', T_.prH);
   set('hAddRt', T_.addRt); set('hAllRt', T_.allRt); set('hNewTk', T_.newTk); set('hAllTk', T_.allTk);
-  set('hNewHb', T_.newHb); set('hAllHb', T_.allHb); set('hNewRm', T_.newRm); set('hAllRm', T_.allRm);
+  set('hNewRm', T_.newRm); set('hAllRm', T_.allRm);
   set('permBtn', T_.notif); set('hSet', T_.set2); set('hUpd', T_.upd); set('updHint', T_.updH);
   set('checkUpdateBtn', T_.btnCheckUpdate);
   document.querySelectorAll('[data-add]').forEach(b => b.textContent = T_.add);
   document.querySelectorAll('[data-set]').forEach(b => b.textContent = T_.set);
   document.querySelectorAll('[data-k]').forEach(s => s.textContent = T_[s.dataset.k]);
-  rLabel.placeholder = T_.rtPh; tText.placeholder = T_.tkPh; hName.placeholder = T_.hbPh; mText.placeholder = T_.rmPh;
+  rLabel.placeholder = T_.rtPh; tText.placeholder = T_.tkPh; mText.placeholder = T_.rmPh;
   setLang.value = S().lang; setFmt.value = S().fmt; setTheme.value = S().theme; setExam.value = S().exam; setCd.value = S().cd;
   applyTheme();
 }
@@ -413,6 +535,7 @@ function applyText() {
 function render() {
   const now = new Date(), t = dateKey(now), T_ = T(), cur = nextPrayer(now);
   const empty = m => `<div class="empty">${m}</div>`;
+  
   prayerGrid.innerHTML = todaysPrayers().filter(p => !p.info).map(p => {
     const past = atDate(p.t) <= now, isNow = cur && cur.p.k === p.k;
     return `<div class="pbox ${past?'past':''} ${isNow?'now':''}" data-now="${T_.now}"><div class="pn">${T_.names[p.k]}</div><div class="pt">${fmtTime(p.t)}</div></div>`;
@@ -423,11 +546,94 @@ function render() {
   todayRoutine.innerHTML = rt.length ? rt.map(r => `<div class="row"><div class="txt"><b>${fmtTime(r.time)}</b> ${esc(r.label)}</div></div>`).join('') : empty(T_.none);
   const tk = state.tasks.filter(x => !x.date || x.date <= t);
   todayTasks.innerHTML = tk.length ? tk.map(taskRow).join('') : empty(T_.none);
-  todayHabits.innerHTML = state.habits.length ? state.habits.map(h => `<div class="row"><button class="check ${h.done[t]?'on':''}" onclick="toggleHabit('${h.id}','${t}')">${h.done[t]?'✓':''}</button><div class="txt">${esc(h.name)}<div class="sub"><span class="streak">🔥 ${num(streak(h))} ${T_.streak}</span></div></div></div>`).join('') : empty(T_.none);
 
+  // --- ট্র্যাকার রেন্ডার ---
+  const activeHabits = state.trackerHabits.filter(h => h.active);
+  const completedToday = state.trackerHistory[t] || [];
+  
+  // ১. ডেইলি প্রোগ্রেস
+  const todayCompletedCount = completedToday.filter(id => activeHabits.some(h => h.id === id)).length;
+  const totalActive = activeHabits.length;
+  const pct = totalActive === 0 ? 0 : Math.round((todayCompletedCount / totalActive) * 100);
+  document.getElementById('dailyPct').textContent = num(pct) + '%';
+  document.getElementById('dailyFill').style.width = pct + '%';
+  document.getElementById('dailyCount').textContent = `${num(todayCompletedCount)} / ${num(totalActive)} সম্পন্ন`;
+
+  // ২. চেকলিস্ট
+  let checklistHtml = '';
+  const cats = ['🌅 Morning Routine', '🕌 Islamic Activities', '📚 Academic Study', '💻 Technical Skills', '🏃 Health & Fitness', '🌙 Night Routine'];
+  cats.forEach(cat => {
+    const items = activeHabits.filter(h => h.cat === cat);
+    if(items.length > 0) {
+      checklistHtml += `<div class="cat-title">${cat}</div>`;
+      items.forEach(h => {
+        const isChecked = completedToday.includes(h.id);
+        checklistHtml += `<div class="habit-item">
+          <button class="check ${isChecked?'on':''}" onclick="toggleTrackerHabit('${h.id}')">${isChecked?'✓':''}</button>
+          <span>${esc(h.name)}</span>
+        </div>`;
+      });
+    }
+  });
+  document.getElementById('checklistContainer').innerHTML = checklistHtml || empty("কোনো সক্রিয় কাজ নেই");
+
+  // ৩. সাপ্তাহিক রিপোর্ট (৭ দিন)
+  let weeklyHtml = '';
+  for(let i=6; i>=0; i--) {
+    const d = new Date(); d.setDate(d.getDate() - i);
+    const dk = dateKey(d);
+    const hist = state.trackerHistory[dk] || [];
+    const done = hist.filter(id => activeHabits.some(h => h.id === id)).length;
+    const p = totalActive === 0 ? 0 : Math.round((done/totalActive)*100);
+    const dayBn = d.toLocaleDateString('bn-BD', {weekday:'short'});
+    weeklyHtml += `<div style="text-align:center;">
+      <div style="font-size:10px; color:var(--muted); margin-bottom:4px;">${dayBn}</div>
+      <div style="width:32px; height:32px; border-radius:50%; margin:0 auto; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:700;
+           background:${p===0?'rgba(255,255,255,.05)':p<50?'rgba(245,196,81,.3)':'rgba(52,211,153,.6)'}; color:${p>0?'#fff':'var(--muted)'}">
+        ${num(p)}%
+      </div>
+    </div>`;
+  }
+  document.getElementById('weeklyReport').innerHTML = weeklyHtml;
+
+  // ৪. মাসিক ক্যালেন্ডার (চলতি মাস)
+  const year = now.getFullYear(), month = now.getMonth();
+  const daysInMonth = new Date(year, month+1, 0).getDate();
+  const firstDay = new Date(year, month, 1).getDay();
+  let calHtml = '';
+  ['শনি','রবি','সোম','মঙ্গল','বুধ','বৃহ','শুক্র'].forEach(d => calHtml += `<div class="cal-head">${d}</div>`);
+  // শূন্য ঘর
+  for(let i=0; i<firstDay; i++) calHtml += `<div></div>`;
+  
+  for(let i=1; i<=daysInMonth; i++) {
+    const dk = `${year}-${pad(month+1)}-${pad(i)}`;
+    const hist = state.trackerHistory[dk] || [];
+    const done = hist.filter(id => activeHabits.some(h => h.id === id)).length;
+    const p = totalActive === 0 ? 0 : Math.round((done/totalActive)*100);
+    let cls = 'done-0';
+    if(p > 0 && p < 50) cls = 'done-1';
+    else if(p >= 50 && p < 100) cls = 'done-2';
+    else if(p === 100) cls = 'done-3';
+    if(i === now.getDate()) cls += ' today';
+    calHtml += `<div class="cal-day ${cls}">${num(i)}</div>`;
+  }
+  document.getElementById('monthlyCalendar').innerHTML = calHtml;
+
+  // ৫. ম্যানেজ হ্যাবিট
+  let manageHtml = '';
+  state.trackerHabits.forEach(h => {
+    manageHtml += `<div class="habit-item ${h.active?'':'hidden-habit'}">
+      <input type="checkbox" ${h.active?'checked':''} onchange="toggleHabitActive('${h.id}')" style="width:20px; height:20px; flex:0 0 auto; accent-color:var(--ok);">
+      <span style="font-size:12px; color:var(--muted);">${h.cat.split(' ')[0]}</span>
+      <span>${esc(h.name)}</span>
+      <button class="del" onclick="deleteTrackerHabit('${h.id}')">×</button>
+    </div>`;
+  });
+  document.getElementById('manageHabitsList').innerHTML = manageHtml || empty("কোনো কাজ নেই");
+
+  // বাকি রেন্ডার
   routineList.innerHTML = state.routine.length ? state.routine.map(r => `<div class="row"><div class="txt"><b>${fmtTime(r.time)}</b> ${esc(r.label)}<div class="sub">${r.days.map(dayName).join(', ')}</div></div><button class="del" onclick="del('routine','${r.id}')">×</button></div>`).join('') : empty(T_.none);
   taskList.innerHTML = state.tasks.length ? state.tasks.map(taskRow).join('') : empty(T_.none);
-  habitList.innerHTML = state.habits.length ? state.habits.map(h => `<div class="row"><div class="txt">${esc(h.name)}<div class="sub"><span class="streak">🔥 ${num(streak(h))} ${T_.streak}</span> • ${T_.total} ${num(Object.keys(h.done).length)}</div></div><button class="del" onclick="del('habits','${h.id}')">×</button></div>`).join('') : empty(T_.none);
   reminderList.innerHTML = state.reminders.length ? state.reminders.map(r => `<div class="row"><div class="txt"><b>${fmtTime(r.time)}</b> ${esc(r.text)}</div><button class="del" onclick="del('reminders','${r.id}')">×</button></div>`).join('') : empty(T_.none);
 }
 function taskRow(x) {
