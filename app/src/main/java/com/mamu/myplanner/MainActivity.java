@@ -42,6 +42,7 @@ public class MainActivity extends Activity {
         });
 
         web.addJavascriptInterface(new Bridge(this), "Android");
+        web.addJavascriptInterface(new AndroidDownloader(this), "AndroidUpdate");
         web.loadUrl("https://appassets.androidplatform.net/assets/planner.html");
 
         if (Build.VERSION.SDK_INT >= 33) {
