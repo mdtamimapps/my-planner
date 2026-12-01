@@ -297,7 +297,7 @@
 </main>
 
 <script>
-const KEY = 'my-planner-v3', OLD_KEY = 'my-planner-v2';
+const KEY = 'my-planner-v4', OLD_KEY = 'my-planner-v3';
 const DAYS_BN = ['রবি','সোম','মঙ্গল','বুধ','বৃহ','শুক্র','শনি'];
 const DAYS_EN = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 
@@ -346,12 +346,18 @@ let lastMin = -1;
 
 function load() {
   const empty = {
-    settings: {lang:'bn', timeFormat:'12', theme:'dark', examDate:'2024-12-17'},
+    // ডিফল্ট পরীক্ষার তারিখ ২০২৫ সালের ১৭ ডিসেম্বর দেওয়া হলো
+    settings: {lang:'bn', timeFormat:'12', theme:'dark', examDate:'2025-12-17'},
     prayers:null, routine:[], tasks:[], habits:[], reminders:[]
   };
   try {
     const raw = localStorage.getItem(KEY) || localStorage.getItem(OLD_KEY);
-    return Object.assign(empty, raw ? JSON.parse(raw) : {});
+    const parsed = raw ? JSON.parse(raw) : {};
+    // যদি আগের ডেটাতে examDate 2024 থাকে, তবে সেটা আপডেট করে 2025 করে দেব
+    if(parsed.settings && parsed.settings.examDate === '2024-12-17') {
+        parsed.settings.examDate = '2025-12-17';
+    }
+    return Object.assign(empty, parsed);
   } catch { return empty; }
 }
 function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
@@ -425,22 +431,42 @@ function streak(h) { let n = 0; const d = new Date(); while (h.done[dateKey(d)])
 // টিক ও কাউন্টডাউন
 function tick() {
   const now = new Date();
-  clock.innerHTML = `${num(pad(now.getHours()))}:${num(pad(now.getMinutes()))}<small>:${num(pad(now.getSeconds()))}</small>`;
+  
+  // ১২/২৪ ঘন্টা ফরম্যাট অনুযায়ী মেইন ঘড়ি
+  let timeStr = '';
+  if (state.settings.timeFormat === '24') {
+    timeStr = `${num(pad(now.getHours()))}:${num(pad(now.getMinutes()))}<small>:${num(pad(now.getSeconds()))}</small>`;
+  } else {
+    let h = now.getHours();
+    const ampm = h >= 12 ? 'PM' : 'AM';
+    h = h % 12 || 12;
+    timeStr = `${num(pad(h))}:${num(pad(now.getMinutes()))}<small>:${num(pad(now.getSeconds()))}</small> <span style="font-size:16px;color:var(--gold)">${ampm}</span>`;
+  }
+  clock.innerHTML = timeStr;
+  
   dateLine.textContent = now.toLocaleDateString(state.settings.lang === 'bn' ? 'bn-BD' : 'en-US', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
 
   // ভার্সিটি কাউন্টডাউন
-  const examTime = new Date(state.settings.examDate + 'T09:00:00').getTime();
-  const diffExam = examTime - now.getTime();
-  if (diffExam > 0) {
-    const d = Math.floor(diffExam / 86400000);
-    const h = Math.floor((diffExam % 86400000) / 3600000);
-    const m = Math.floor((diffExam % 3600000) / 60000);
-    const s = Math.floor((diffExam % 60000) / 1000);
-    cdDays.textContent = num(d); cdHours.textContent = num(pad(h));
-    cdMins.textContent = num(pad(m)); cdSecs.textContent = num(pad(s));
-  } else {
-    cdDays.textContent = '0'; cdHours.textContent = '0'; cdMins.textContent = '0'; cdSecs.textContent = '0';
-    examTitle.textContent = T('examStart') + ' ' + num(state.settings.examDate);
+  if(state.settings.examDate) {
+      const examTime = new Date(state.settings.examDate + 'T09:00:00').getTime();
+      const diffExam = examTime - now.getTime();
+      
+      // পরীক্ষার তারিখটি সুন্দর করে দেখানো
+      const dateObj = new Date(state.settings.examDate);
+      const formattedDate = dateObj.toLocaleDateString(state.settings.lang === 'bn' ? 'bn-BD' : 'en-US', {day:'numeric', month:'long', year:'numeric'});
+      document.getElementById('examTitle').innerHTML = T('examStart') + ' <b style="color:#fff">' + formattedDate + '</b>';
+
+      if (diffExam > 0) {
+        const d = Math.floor(diffExam / 86400000);
+        const h = Math.floor((diffExam % 86400000) / 3600000);
+        const m = Math.floor((diffExam % 3600000) / 60000);
+        const s = Math.floor((diffExam % 60000) / 1000);
+        cdDays.textContent = num(d); cdHours.textContent = num(pad(h));
+        cdMins.textContent = num(pad(m)); cdSecs.textContent = num(pad(s));
+      } else {
+        cdDays.textContent = '০'; cdHours.textContent = '০'; cdMins.textContent = '০'; cdSecs.textContent = '০';
+        document.getElementById('examTitle').innerHTML = '<b style="color:#f87171">পরীক্ষা শুরু হয়ে গেছে!</b>';
+      }
   }
 
   const next = nextPrayer(now);
@@ -502,7 +528,7 @@ function taskRow(x) {
   return `<div class="row"><button class="check ${x.done?'on':''}" onclick="toggleTask('${x.id}')">${x.done?'✓':''}</button><div class="txt" style="${x.done?'text-decoration:line-through;opacity:.5':''}">${esc(x.text)}${x.date?`<div class="sub">${num(x.date)}</div>`:''}</div><button class="del" onclick="del('tasks','${x.id}')">×</button></div>`;
 }
 
-// নেটিভ অ্যালার্ম ব্রিজ (আগের মতোই)
+// নেটিভ অ্যালার্ম ব্রিজ
 (function () {
   if (!window.Android) return;
   const PID = {fajr:101, sunrise:102, zuhr:103, jumma:104, asr:105, maghrib:106, isha:107, sehri:108};
